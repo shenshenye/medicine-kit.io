@@ -1,0 +1,562 @@
+/* ==========================================================================
+   家庭常用药物参考手册 — Wiki 样式（GitHub Pages 纯静态站点）
+   结构：header + 左侧 sidebar 导航 + 内容区
+   ========================================================================== */
+
+:root {
+    /* 药物分类色（沿用原手册） */
+    --color-acetaminophen: #e74c3c;
+    --color-acetaminophen-light: #fdecea;
+    --color-acetaminophen-dark: #c0392b;
+
+    --color-oseltamivir: #3498db;
+    --color-oseltamivir-light: #eaf4fb;
+    --color-oseltamivir-dark: #2471a3;
+
+    --color-ibuprofen: #e67e22;
+    --color-ibuprofen-light: #fef5ed;
+    --color-ibuprofen-dark: #c0651f;
+
+    --color-montmorillonite: #27ae60;
+    --color-montmorillonite-light: #edfaf3;
+    --color-montmorillonite-dark: #1e8449;
+
+    --color-ambroxol: #16a085;
+    --color-ambroxol-light: #e8f8f5;
+    --color-ambroxol-dark: #0e7c64;
+
+    --color-loratadine: #8e44ad;
+    --color-loratadine-light: #f5eef9;
+    --color-loratadine-dark: #6c3483;
+
+    /* 通用 */
+    --link: #0b66c3;
+    --link-hover: #094c91;
+    --text-primary: #202122;
+    --text-secondary: #54595d;
+    --text-muted: #7d8892;
+    --border: #e5e8eb;
+    --bg-body: #ffffff;
+    --bg-sidebar: #f6f8fa;
+    --bg-header: #1f2733;
+    --bg-warning: #fff6f6;
+    --bg-code: #f3f5f7;
+
+    --radius: 10px;
+    --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.08);
+    --shadow-md: 0 4px 14px rgba(16, 24, 40, 0.1);
+
+    --font: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+    --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+
+    --header-h: 58px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+    font-family: var(--font);
+    color: var(--text-primary);
+    background: var(--bg-body);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: var(--link); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; }
+
+code, .mono {
+    font-family: var(--mono);
+    font-size: 0.85em;
+    background: var(--bg-code);
+    border-radius: 4px;
+    padding: 1px 6px;
+    color: #333;
+    word-break: break-all;
+}
+
+img { max-width: 100%; }
+
+/* ==========================================================================
+   顶部 Header
+   ========================================================================== */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: var(--header-h);
+    background: var(--bg-header);
+    color: #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 100%;
+    padding: 0 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.site-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+.site-title:hover { color: #dbe7ff; text-decoration: none; }
+
+.site-tagline {
+    font-size: 0.82rem;
+    color: #9fb0c3;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   整体布局：sidebar + 内容区
+   ========================================================================== */
+.wiki-layout {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 32px;
+    padding: 28px 22px 60px;
+    align-items: start;
+}
+
+/* ==========================================================================
+   左侧 Sidebar 导航
+   ========================================================================== */
+.sidebar {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+    background: var(--bg-sidebar);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 14px;
+    max-height: calc(100vh - var(--header-h) - 48px);
+    overflow-y: auto;
+    font-size: 0.92rem;
+}
+
+.sidebar-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    padding: 4px 8px 10px;
+}
+
+.sidebar ul { list-style: none; }
+
+.sidebar li { margin-bottom: 2px; }
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 7px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    line-height: 1.4;
+}
+.sidebar a:hover { background: #e9edf2; color: var(--text-primary); text-decoration: none; }
+
+.sidebar a .nav-emoji { font-size: 1.05rem; flex-shrink: 0; }
+
+.sidebar a .nav-label { flex: 1 1 auto; }
+
+.sidebar a .nav-tag {
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.sidebar a.active {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.sidebar a.active .nav-tag { border: 1px solid transparent; }
+
+.sidebar .sidebar-foot {
+    margin-top: 14px;
+    padding: 10px 8px 4px;
+    border-top: 1px dashed var(--border);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* 导航标签配色（沿用药物分类色） */
+.nav-tag.tag-acetaminophen { background: var(--color-acetaminophen-light); color: var(--color-acetaminophen-dark); }
+.nav-tag.tag-oseltamivir { background: var(--color-oseltamivir-light); color: var(--color-oseltamivir-dark); }
+.nav-tag.tag-ibuprofen { background: var(--color-ibuprofen-light); color: var(--color-ibuprofen-dark); }
+.nav-tag.tag-montmorillonite { background: var(--color-montmorillonite-light); color: var(--color-montmorillonite-dark); }
+.nav-tag.tag-ambroxol { background: var(--color-ambroxol-light); color: var(--color-ambroxol-dark); }
+.nav-tag.tag-loratadine { background: var(--color-loratadine-light); color: var(--color-loratadine-dark); }
+
+/* ==========================================================================
+   内容区
+   ========================================================================== */
+.wiki-content { min-width: 0; }
+
+.breadcrumb {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+.breadcrumb a { color: var(--text-secondary); }
+.breadcrumb a:hover { color: var(--link); }
+.breadcrumb .sep { margin: 0 6px; color: #c2c8ce; }
+
+/* 药物标题 */
+.drug-title {
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.3;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.drug-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.category-tag {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 4px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.03em;
+}
+.category-tag.tag-acetaminophen { background: var(--color-acetaminophen-light); color: var(--color-acetaminophen-dark); }
+.category-tag.tag-oseltamivir { background: var(--color-oseltamivir-light); color: var(--color-oseltamivir-dark); }
+.category-tag.tag-ibuprofen { background: var(--color-ibuprofen-light); color: var(--color-ibuprofen-dark); }
+.category-tag.tag-montmorillonite { background: var(--color-montmorillonite-light); color: var(--color-montmorillonite-dark); }
+.category-tag.tag-ambroxol { background: var(--color-ambroxol-light); color: var(--color-ambroxol-dark); }
+.category-tag.tag-loratadine { background: var(--color-loratadine-light); color: var(--color-loratadine-dark); }
+
+.category-desc { font-size: 0.9rem; color: var(--text-muted); }
+
+/* 正文 + 信息框 两栏 */
+.drug-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 26px;
+    align-items: start;
+}
+
+.drug-sections { min-width: 0; }
+
+/* 章节卡片 */
+.drug-section {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+}
+
+.drug-section h2 {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #1a1f26;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.01em;
+}
+.drug-section h2 .section-icon { font-size: 1.25rem; }
+
+.drug-section ul { list-style: none; padding-left: 0; }
+.drug-section li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 8px;
+    font-size: 0.94rem;
+    color: #3a4149;
+}
+.drug-section li::before {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 0.7em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #b6bec6;
+}
+
+.drug-section strong { color: #1a1f26; }
+
+.note-text {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    font-style: italic;
+    border-left: 3px solid #d5dbe1;
+    padding-left: 14px;
+    margin-top: 12px;
+    line-height: 1.6;
+}
+
+.ref-tag {
+    font-size: 0.72rem;
+    color: var(--link);
+    vertical-align: super;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* 警告类章节（配伍禁忌） */
+.drug-section.section-warning {
+    border-left: 4px solid #e74c3c;
+    background: var(--bg-warning);
+}
+.drug-section.section-warning h2 { color: #c0392b; }
+
+/* ==========================================================================
+   信息框（右侧 infobox）
+   ========================================================================== */
+.drug-infobox {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    font-size: 0.86rem;
+}
+
+/* 图片占位（通用，用于说明书扫描图等） */
+.image-placeholder {
+    display: none;
+    position: absolute;
+    inset: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+    padding: 16px;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.image-placeholder .ph-icon { font-size: 2.4rem; line-height: 1; }
+.image-placeholder .ph-title { font-weight: 700; color: #5b6672; font-size: 0.9rem; }
+.image-placeholder .ph-path {
+    font-size: 0.74rem;
+    word-break: break-all;
+    background: rgba(255, 255, 255, 0.7);
+}
+
+/* ==================== 药品说明书区块（全宽） ==================== */
+.drug-manual { margin-top: 22px; }
+
+.manual-hint {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.manual-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+.manual-page {
+    position: relative;
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f7f9fb 0%, #eef1f5 100%);
+    min-height: 320px;
+}
+
+.manual-page img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.manual-page img.missing { display: none; }
+
+.manual-page img.missing ~ .image-placeholder { display: flex; }
+
+.infobox-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.infobox-table caption {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    text-align: left;
+    padding: 10px 14px 6px;
+    text-transform: uppercase;
+}
+.infobox-table th, .infobox-table td {
+    text-align: left;
+    padding: 8px 14px;
+    border-top: 1px solid #f0f2f4;
+    vertical-align: top;
+}
+.infobox-table th {
+    width: 34%;
+    color: var(--text-muted);
+    font-weight: 500;
+    white-space: nowrap;
+}
+.infobox-table td { color: var(--text-primary); font-weight: 500; }
+
+/* ==========================================================================
+   首页（index.html）
+   ========================================================================== */
+.home-hero {
+    padding: 18px 4px 26px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 30px;
+}
+.home-hero h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: 0.01em;
+}
+.home-hero .hero-desc {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    max-width: 760px;
+}
+
+.drug-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.drug-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 18px;
+    color: inherit;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.drug-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: #d3d9e0;
+    text-decoration: none;
+    color: inherit;
+}
+
+/* 顶部色条 */
+.drug-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 4px;
+    opacity: 0.9;
+}
+.drug-card.card-acetaminophen::before { background: var(--color-acetaminophen); }
+.drug-card.card-oseltamivir::before { background: var(--color-oseltamivir); }
+.drug-card.card-ibuprofen::before { background: var(--color-ibuprofen); }
+.drug-card.card-montmorillonite::before { background: var(--color-montmorillonite); }
+.drug-card.card-ambroxol::before { background: var(--color-ambroxol); }
+.drug-card.card-loratadine::before { background: var(--color-loratadine); }
+
+.drug-card .card-emoji { font-size: 1.9rem; line-height: 1; }
+.drug-card .card-title { font-size: 1.05rem; font-weight: 700; color: #1a1f26; }
+.drug-card .card-desc { font-size: 0.84rem; color: var(--text-muted); line-height: 1.55; flex: 1 1 auto; }
+.drug-card .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 4px;
+}
+.drug-card .card-hint { font-size: 0.78rem; color: #b0b8c1; }
+
+/* 页脚 */
+.page-footer {
+    margin-top: 44px;
+    padding: 18px 4px;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+.page-footer .ref-note { margin-top: 6px; font-size: 0.78rem; color: #a5aeb7; }
+
+/* ==========================================================================
+   404 页
+   ========================================================================== */
+.notfound { text-align: center; padding: 70px 20px; }
+.notfound .big { font-size: 4rem; font-weight: 700; color: #d5dbe1; }
+.notfound h1 { font-size: 1.4rem; margin: 10px 0 8px; }
+.notfound p { color: var(--text-secondary); margin-bottom: 20px; }
+
+/* ==========================================================================
+   响应式
+   ========================================================================== */
+@media (max-width: 980px) {
+    .wiki-layout { grid-template-columns: 220px minmax(0, 1fr); gap: 22px; }
+    .drug-body { grid-template-columns: 1fr; }
+    .drug-infobox { position: static; max-width: 460px; }
+    .drug-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 720px) {
+    .wiki-layout { grid-template-columns: 1fr; padding: 20px 14px 48px; }
+    .sidebar { position: static; max-height: none; }
+    .drug-grid { grid-template-columns: 1fr; }
+    .site-tagline { display: none; }
+    .drug-title { font-size: 1.5rem; }
+    .home-hero h1 { font-size: 1.5rem; }
+}
+
+/* ==========================================================================
+   打印样式
+   ========================================================================== */
+@media print {
+    .site-header, .sidebar, .breadcrumb, .drug-infobox, .page-footer { display: none; }
+    .wiki-layout { display: block; padding: 0; }
+    .drug-section { box-shadow: none; break-inside: avoid; }
+}
